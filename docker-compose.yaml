@@ -3,8 +3,17 @@ services:
     build: .
     container_name: fprime-bootstrap
     volumes:
-      - .:/app
+      - ${WORKSPACE:-.}:/app
+      # The uv venv and cache live in volumes, not in the workspace, so `uv sync` is
+      # a no-op on later runs and never clashes with a host .venv.
+      - venv:/opt/venv
+      - uv-cache:/opt/uv-cache
     ports:
+      - "5000:5000"
       - "50050:50050"
     stdin_open: true  # enables interactive mode
     tty: true
+
+volumes:
+  venv:
+  uv-cache:
